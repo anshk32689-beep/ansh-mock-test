@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -36,24 +36,11 @@
 </head>
 <body class="antialiased selection:bg-indigo-200 selection:text-indigo-900">
 
-    <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
-    <div class="bg-[#1e3a8a] text-white text-xs sm:text-sm py-2 px-4">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
-            <div class="flex items-center gap-2 font-medium">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-900 uppercase tracking-wide">Live</span>
-                <span>100% Free 72+ Mock Tests for 12+ Exams | Premium PDF Notes Available on WhatsApp: 6306953213</span>
-            </div>
-            <a href="https://wa.me/916306953213?text=Hello%20Ansh%20Sir,%20mujhe%20Mock%20Test%20ya%20PDF%20Notes%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold transition">
-                <span>WhatsApp: +91 6306953213</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- ==================== STICKY HEADER / NAVBAR ==================== -->
+    <!-- ==================== HEADER & BRANDING ==================== -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-4">
-                <!-- Brand Logo -->
+                <!-- Brand Logo Badge -->
                 <button type="button" onclick="showView('home')" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1e3a8a] to-indigo-600 text-white flex items-center justify-center font-black text-lg shadow-md">
                         AK
@@ -64,33 +51,17 @@
                     </div>
                 </button>
 
-                <!-- Desktop Search Bar -->
-                <div class="hidden lg:flex flex-1 max-w-md mx-4">
-                    <div class="relative w-full">
-                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                        <input
-                            id="header-search"
-                            type="text"
-                            oninput="syncSearch(this.value)"
-                            placeholder="Search exams (SSC CGL, UPP, PET, NTPC...)"
-                            class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
-                        >
-                    </div>
-                </div>
-
-                <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-                    <a href="#exams-section" onclick="showView('home')" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Mock Tests</a>
-                    <a href="#notes-store" onclick="showView('home')" class="px-3 py-2 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition">PDF Store (26)</a>
-                    <a href="#contact-section" onclick="showView('home')" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Contact</a>
-                    <a href="https://wa.me/916306953213?text=Hello%20Ansh%20Sir,%20mujhe%20Mock%20Test%20ya%20PDF%20Notes%20ke%20baare%20mein%20help%20chahiye." target="_blank" rel="noopener" class="ml-1 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
-                        WhatsApp
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-2">
+                    <a href="#exams-section" onclick="showView('home')" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Exams</a>
+                    <a href="#notes-store" onclick="showView('home')" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition">PDF Store</a>
+                    <a href="#contact-section" onclick="showView('home')" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Contact</a>
+                    <a id="header-wa-link" href="#" target="_blank" rel="noopener" class="ml-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                        WhatsApp: 6306953213
                     </a>
                 </nav>
 
-                <!-- Mobile Hamburger -->
+                <!-- Mobile Menu Toggle -->
                 <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition" aria-label="Open menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -99,434 +70,193 @@
             </div>
         </div>
 
-        <!-- Mobile Menu -->
+        <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-2 shadow-lg">
-            <div class="relative mb-2">
-                <input
-                    id="mobile-search"
-                    type="text"
-                    oninput="syncSearch(this.value)"
-                    placeholder="Search exams (SSC, UPP, PET, NTPC...)"
-                    class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                >
-                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-            </div>
-            <a href="#exams-section" onclick="showView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Mock Tests (72+ Free)</a>
-            <a href="#notes-store" onclick="showView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100">Digital PDF Store (26 Products)</a>
-            <a href="#contact-section" onclick="showView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Contact / Support</a>
-            <a href="https://wa.me/916306953213?text=Hello%20Ansh%20Sir,%20mujhe%20PDF%20notes%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="block w-full text-center px-3 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold">WhatsApp: +91 6306953213</a>
+            <a href="#exams-section" onclick="showView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Exams (72+ Free Tests)</a>
+            <a href="#notes-store" onclick="showView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100">PDF Store (26 Products)</a>
+            <a href="#contact-section" onclick="showView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Contact</a>
+            <a id="mobile-wa-link" href="#" target="_blank" rel="noopener" class="block w-full text-center px-3 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold">WhatsApp: +91 6306953213</a>
         </div>
     </header>
 
     <!-- ==================== VIEW 1: HOME PORTAL ==================== -->
     <main id="view-home" class="fade-in">
 
-        <!-- HERO SECTION -->
+        <!-- HERO & LIVE SEARCH -->
         <section class="relative overflow-hidden bg-gradient-to-br from-[#1e3a8a] via-indigo-900 to-blue-800 text-white">
             <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
-            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 text-center">
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
                 <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/20 text-amber-300 text-xs sm:text-sm font-bold mb-5">
                     <span>72+ Free Mock Tests</span>
                     <span class="opacity-50">•</span>
                     <span>12 Major Exams</span>
                     <span class="opacity-50">•</span>
-                    <span>No Login Required</span>
+                    <span>Instant Result</span>
                 </div>
 
                 <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight max-w-4xl mx-auto">
-                    Practice Like the Real Exam.<br>
-                    <span class="text-amber-400">Crack Your Dream Sarkari Job.</span>
+                    72+ Free Mock Tests for<br>
+                    <span class="text-amber-400">Sarkari &amp; Board Exams</span>
                 </h1>
                 <p class="mt-4 text-sm sm:text-base lg:text-lg text-indigo-100 max-w-2xl mx-auto leading-relaxed">
-                    SSC CGL, CHSL, GD, MTS, UP Police, UP SI, UPSSSC PET, Railway RRB NTPC, Group D, Agniveer &amp; Board Exams — har exam ke <strong>6 free CBT-style mock tests</strong>, real negative marking aur turant scorecard ke saath.
+                    SSC CGL, CHSL, GD, MTS, UP Police, UP SI, UPSSSC PET, Railway RRB NTPC, Group D, Agniveer &amp; Class 10/12 Boards — har exam ke <strong>6 free mock tests</strong>, real negative marking aur answer key ke saath.
                 </p>
 
-                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-                    <a href="#exams-section" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm sm:text-base shadow-xl transition">
-                        Start Free Mock Test →
-                    </a>
-                    <a href="#notes-store" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base backdrop-blur transition">
-                        Explore 26 PDF Notes
-                    </a>
-                </div>
-
-                <!-- Quick Stats -->
-                <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto text-left">
-                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-black text-amber-400">12</div>
-                        <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Major Exams</div>
-                        <div class="text-[11px] text-indigo-200">SSC, UP, Railway, Defence &amp; Boards</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-black text-emerald-400">72+</div>
-                        <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Free Mock Tests</div>
-                        <div class="text-[11px] text-indigo-200">6 dedicated tests per exam</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-black text-sky-400">26</div>
-                        <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Digital PDFs</div>
-                        <div class="text-[11px] text-indigo-200">Starting at just ₹29</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-black text-rose-300">Direct</div>
-                        <div class="text-xs sm:text-sm font-bold text-white mt-0.5">WhatsApp Delivery</div>
-                        <div class="text-[11px] text-indigo-200">Instant UPI confirmation</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- EXAMS DIRECTORY SECTION -->
-        <section id="exams-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-12 sm:pb-10">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Choose Your Exam</h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-1">Har exam mein <strong class="text-indigo-700">6 Free Mock Tests</strong> uplabdh hain. Kisi bhi exam card par click karein aur test shuru karein.</p>
-                </div>
-                <!-- Category Filter Pills -->
-                <div class="flex flex-wrap gap-2" id="category-pills">
-                    <button type="button" onclick="setCategory('All')" data-cat="All" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#1e3a8a] text-white shadow-sm transition">All</button>
-                    <button type="button" onclick="setCategory('SSC')" data-cat="SSC" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 transition">SSC</button>
-                    <button type="button" onclick="setCategory('UP Exams')" data-cat="UP Exams" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 transition">UP Exams</button>
-                    <button type="button" onclick="setCategory('Railway')" data-cat="Railway" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 transition">Railway</button>
-                    <button type="button" onclick="setCategory('Defence')" data-cat="Defence" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 transition">Defence</button>
-                    <button type="button" onclick="setCategory('Board Exams')" data-cat="Board Exams" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 transition">Board Exams</button>
-                </div>
-            </div>
-
-            <!-- Mobile / Inline Search Bar -->
-            <div class="mb-6 lg:hidden">
-                <input
-                    id="inline-search"
-                    type="text"
-                    oninput="syncSearch(this.value)"
-                    placeholder="Search exam name (e.g., SSC CGL, UP Police, PET, NTPC...)"
-                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                >
-            </div>
-
-            <!-- Exams Grid -->
-            <div id="exams-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                <!-- Populated on DOMContentLoaded -->
-            </div>
-
-            <!-- Empty Search State -->
-            <div id="no-exams-found" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 mt-4">
-                <div class="text-3xl mb-2">🔍</div>
-                <div class="font-bold text-slate-800">Koi exam nahi mila</div>
-                <p class="text-sm text-slate-500 mt-1">Kripya dusra exam name search karein ya "All" filter select karein.</p>
-                <button type="button" onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-[#1e3a8a] text-white text-xs font-bold">Show All 12 Exams</button>
-            </div>
-        </section>
-
-        <!-- 100% DIGITAL PDF STORE SECTION -->
-        <section id="notes-store" class="bg-gradient-to-b from-white via-indigo-50/40 to-white border-t border-slate-200 py-10 sm:py-12">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-8">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider mb-3">100% Digital PDF Store • Instant WhatsApp Delivery</span>
-                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Premium Handwritten Notes &amp; PDFs</h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-2">Sabhi Mock Tests bilkul <strong>FREE</strong> hain. Fast revision ke liye <strong>26 Digital PDF Notes</strong>, Subject-wise Guides, Previous Year Papers, Board Notes aur Mega Combo Packs lein (₹29 se ₹199 tak).</p>
-                </div>
-
-                <!-- 6 Store Filter Tabs -->
-                <div class="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-10" id="pdf-tabs">
-                    <button type="button" onclick="setPdfTab('All')" data-pdf-tab="All" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">
-                        All (26)
-                    </button>
-                    <button type="button" onclick="setPdfTab('Handwritten Notes')" data-pdf-tab="Handwritten Notes" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">
-                        Handwritten Notes
-                    </button>
-                    <button type="button" onclick="setPdfTab('Subject-wise PDFs')" data-pdf-tab="Subject-wise PDFs" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">
-                        Subject-wise PDFs
-                    </button>
-                    <button type="button" onclick="setPdfTab('Previous Year Papers')" data-pdf-tab="Previous Year Papers" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">
-                        Previous Year Papers
-                    </button>
-                    <button type="button" onclick="setPdfTab('Board Notes (10th & 12th)')" data-pdf-tab="Board Notes (10th & 12th)" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">
-                        Board Notes (10th &amp; 12th)
-                    </button>
-                    <button type="button" onclick="setPdfTab('Mega Combo Packs')" data-pdf-tab="Mega Combo Packs" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">
-                        Mega Combo Packs
-                    </button>
-                </div>
-
-                <!-- Dynamic PDF Cards Grid -->
-                <div id="pdf-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Populated on DOMContentLoaded -->
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT / WHATSAPP BANNER -->
-        <section id="contact-section" class="bg-gradient-to-r from-[#1e3a8a] via-indigo-900 to-blue-900 text-white py-12 sm:py-14">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-black">Need PDF Notes or Exam Guidance?</h2>
-            
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ansh Kumar Mock Test Portal — 72+ Free Mock Tests &amp; PDF Notes</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .fade-in {
-            animation: fadeIn 0.25s ease-out forwards;
-        }
-        .thin-scroll::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .thin-scroll::-webkit-scrollbar-thumb {
-            background-color: #cbd5e1;
-            border-radius: 9999px;
-        }
-    </style>
-</head>
-<body class="antialiased selection:bg-indigo-200 selection:text-indigo-900">
-
-    <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
-    <div class="bg-[#1e3a8a] text-white text-xs sm:text-sm py-2 px-4">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
-            <div class="flex items-center gap-2 font-medium">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-900 uppercase tracking-wide">Live</span>
-                <span>100% Free 72+ Mock Tests for 12+ Exams | Premium PDF Notes Available on WhatsApp: 6306953213</span>
-            </div>
-            <a href="https://wa.me/916306953213?text=Hello%20Ansh%20Sir,%20mujhe%20Mock%20Test%20ya%20PDF%20Notes%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold transition">
-                <span>WhatsApp: +91 6306953213</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- ==================== STICKY HEADER / NAVBAR ==================== -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 gap-4">
-                <!-- Brand Logo -->
-                <button type="button" onclick="showView('home')" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1e3a8a] to-indigo-600 text-white flex items-center justify-center font-black text-lg shadow-md">
-                        AK
-                    </div>
-                    <div class="leading-tight">
-                        <div class="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight">Ansh Kumar Mock Test Portal</div>
-                        <div class="text-[11px] font-semibold text-indigo-600">Free Mock Tests &amp; Revision Hub</div>
-                    </div>
-                </button>
-
-                <!-- Desktop Search Bar -->
-                <div class="hidden lg:flex flex-1 max-w-md mx-4">
-                    <div class="relative w-full">
-                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <!-- Live Exam Search Bar -->
+                <div class="mt-8 max-w-xl mx-auto">
+                    <div class="relative">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
                         <input
-                            id="header-search"
+                            id="exam-search-input"
                             type="text"
-                            oninput="syncSearch(this.value)"
-                            placeholder="Search exams (SSC CGL, UPP, PET, NTPC...)"
-                            class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                            oninput="handleSearch(this.value)"
+                            placeholder="Search exam (e.g., SSC CGL, UP Police, PET, NTPC, Class 10...)"
+                            class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white text-slate-900 text-sm sm:text-base font-medium shadow-xl focus:outline-none focus:ring-4 focus:ring-amber-400/50"
                         >
                     </div>
                 </div>
 
-                <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-                    <a href="#exams-section" onclick="showView('home')" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Mock Tests</a>
-                    <a href="#notes-store" onclick="showView('home')" class="px-3 py-2 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition">PDF Store (26)</a>
-                    <a href="#contact-section" onclick="showView('home')" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">Contact</a>
-                    <a href="https://wa.me/916306953213?text=Hello%20Ansh%20Sir,%20mujhe%20Mock%20Test%20ya%20PDF%20Notes%20ke%20baare%20mein%20help%20chahiye." target="_blank" rel="noopener" class="ml-1 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
-                        WhatsApp
-                    </a>
-                </nav>
-
-                <!-- Mobile Hamburger -->
-                <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition" aria-label="Open menu">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-2 shadow-lg">
-            <div class="relative mb-2">
-                <input
-                    id="mobile-search"
-                    type="text"
-                    oninput="syncSearch(this.value)"
-                    placeholder="Search exams (SSC, UPP, PET, NTPC...)"
-                    class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                >
-                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-            </div>
-            <a href="#exams-section" onclick="showView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Mock Tests (72+ Free)</a>
-            <a href="#notes-store" onclick="showView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100">Digital PDF Store (26 Products)</a>
-            <a href="#contact-section" onclick="showView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">Contact / Support</a>
-            <a href="https://wa.me/916306953213?text=Hello%20Ansh%20Sir,%20mujhe%20PDF%20notes%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="block w-full text-center px-3 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold">WhatsApp: +91 6306953213</a>
-        </div>
-    </header>
-
-    <!-- ==================== VIEW 1: HOME PORTAL ==================== -->
-    <main id="view-home" class="fade-in">
-
-        <!-- HERO SECTION -->
-        <section class="relative overflow-hidden bg-gradient-to-br from-[#1e3a8a] via-indigo-900 to-blue-800 text-white">
-            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
-            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 text-center">
-                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/20 text-amber-300 text-xs sm:text-sm font-bold mb-5">
-                    <span>72+ Free Mock Tests</span>
-                    <span class="opacity-50">•</span>
-                    <span>12 Major Exams</span>
-                    <span class="opacity-50">•</span>
-                    <span>No Login Required</span>
-                </div>
-
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight max-w-4xl mx-auto">
-                    Practice Like the Real Exam.<br>
-                    <span class="text-amber-400">Crack Your Dream Sarkari Job.</span>
-                </h1>
-                <p class="mt-4 text-sm sm:text-base lg:text-lg text-indigo-100 max-w-2xl mx-auto leading-relaxed">
-                    SSC CGL, CHSL, GD, MTS, UP Police, UP SI, UPSSSC PET, Railway RRB NTPC, Group D, Agniveer &amp; Board Exams — har exam ke <strong>6 free CBT-style mock tests</strong>, real negative marking aur turant scorecard ke saath.
-                </p>
-
-                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-                    <a href="#exams-section" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm sm:text-base shadow-xl transition">
-                        Start Free Mock Test →
-                    </a>
-                    <a href="#notes-store" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base backdrop-blur transition">
-                        Explore 26 PDF Notes
-                    </a>
-                </div>
-
-                <!-- Quick Stats -->
-                <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto text-left">
-                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-black text-amber-400">12</div>
-                        <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Major Exams</div>
-                        <div class="text-[11px] text-indigo-200">SSC, UP, Railway, Defence &amp; Boards</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-black text-emerald-400">72+</div>
-                        <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Free Mock Tests</div>
-                        <div class="text-[11px] text-indigo-200">6 dedicated tests per exam</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-black text-sky-400">26</div>
-                        <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Digital PDFs</div>
-                        <div class="text-[11px] text-indigo-200">Starting at just ₹29</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
-                        <div class="text-2xl sm:text-3xl font-black text-rose-300">Direct</div>
-                        <div class="text-xs sm:text-sm font-bold text-white mt-0.5">WhatsApp Delivery</div>
-                        <div class="text-[11px] text-indigo-200">Instant UPI confirmation</div>
-                    </div>
+                <!-- Category Filter Pills -->
+                <div class="mt-6 flex flex-wrap justify-center gap-2" id="category-pills">
+                    <button type="button" onclick="setCategory('All')" data-cat="All" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-amber-400 text-slate-900 shadow transition">All</button>
+                    <button type="button" onclick="setCategory('SSC')" data-cat="SSC" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">SSC</button>
+                    <button type="button" onclick="setCategory('UP Exams')" data-cat="UP Exams" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">UP Exams</button>
+                    <button type="button" onclick="setCategory('Railway')" data-cat="Railway" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">Railway</button>
+                    <button type="button" onclick="setCategory('Defence')" data-cat="Defence" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">Defence</button>
+                    <button type="button" onclick="setCategory('Board')" data-cat="Board" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">Board</button>
                 </div>
             </div>
         </section>
 
-        <!-- EXAMS DIRECTORY SECTION -->
+        <!-- 12 MAJOR EXAMS SECTION -->
         <section id="exams-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-12 sm:pb-10">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Choose Your Exam</h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-1">Har exam mein <strong class="text-indigo-700">6 Free Mock Tests</strong> uplabdh hain. Kisi bhi exam card par click karein aur test shuru karein.</p>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">12 Major Exams — 72+ Free Tests</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">Kisi bhi exam card par click karein aur Mock Test 1 se 6 mein se apna test shuru karein.</p>
                 </div>
-                <!-- Category Filter Pills -->
-                <div class="flex flex-wrap gap-2" id="category-pills">
-                    <button type="button" onclick="setCategory('All')" data-cat="All" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#1e3a8a] text-white shadow-sm transition">All</button>
-                    <button type="button" onclick="setCategory('SSC')" data-cat="SSC" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 transition">SSC</button>
-                    <button type="button" onclick="setCategory('UP Exams')" data-cat="UP Exams" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 transition">UP Exams</button>
-                    <button type="button" onclick="setCategory('Railway')" data-cat="Railway" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 transition">Railway</button>
-                    <button type="button" onclick="setCategory('Defence')" data-cat="Defence" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 transition">Defence</button>
-                    <button type="button" onclick="setCategory('Board Exams')" data-cat="Board Exams" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 transition">Board Exams</button>
-                </div>
-            </div>
-
-            <!-- Mobile / Inline Search Bar -->
-            <div class="mb-6 lg:hidden">
-                <input
-                    id="inline-search"
-                    type="text"
-                    oninput="syncSearch(this.value)"
-                    placeholder="Search exam name (e.g., SSC CGL, UP Police, PET, NTPC...)"
-                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                >
+                <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-full self-start sm:self-auto">Showing <span id="exam-count-label">12</span> Exams</span>
             </div>
 
             <!-- Exams Grid -->
             <div id="exams-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                <!-- Populated on DOMContentLoaded -->
+                <!-- Rendered via JS -->
             </div>
 
             <!-- Empty Search State -->
             <div id="no-exams-found" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 mt-4">
                 <div class="text-3xl mb-2">🔍</div>
                 <div class="font-bold text-slate-800">Koi exam nahi mila</div>
-                <p class="text-sm text-slate-500 mt-1">Kripya dusra exam name search karein ya "All" filter select karein.</p>
-                <button type="button" onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-[#1e3a8a] text-white text-xs font-bold">Show All 12 Exams</button>
+                <p class="text-sm text-slate-500 mt-1">Kripya dusra naam search karein ya All select karein.</p>
+                <button type="button" onclick="resetExamFilters()" class="mt-4 px-4 py-2 rounded-xl bg-[#1e3a8a] text-white text-xs font-bold">Show All 12 Exams</button>
             </div>
         </section>
 
-        <!-- 100% DIGITAL PDF STORE SECTION -->
+        <!-- 100% DIGITAL PDF STORE SECTION (26 PRODUCTS) -->
         <section id="notes-store" class="bg-gradient-to-b from-white via-indigo-50/40 to-white border-t border-slate-200 py-10 sm:py-12">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-8">
                     <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider mb-3">100% Digital PDF Store • Instant WhatsApp Delivery</span>
                     <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Premium Handwritten Notes &amp; PDFs</h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-2">Sabhi Mock Tests bilkul <strong>FREE</strong> hain. Fast revision ke liye <strong>26 Digital PDF Notes</strong>, Subject-wise Guides, Previous Year Papers, Board Notes aur Mega Combo Packs lein (₹29 se ₹199 tak).</p>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">Sabhi Mock Tests <strong>FREE</strong> hain. Fast revision ke liye <strong>26 Digital PDF Notes</strong>, Subject-wise PDFs, PYQs, Board Notes aur Mega Combo Packs lein (₹29–₹199).</p>
                 </div>
 
-                <!-- 6 Store Filter Tabs -->
-                <div class="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-10" id="pdf-tabs">
-                    <button type="button" onclick="setPdfTab('All')" data-pdf-tab="All" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">
-                        All (26)
-                    </button>
-                    <button type="button" onclick="setPdfTab('Handwritten Notes')" data-pdf-tab="Handwritten Notes" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">
-                        Handwritten Notes
-                    </button>
-                    <button type="button" onclick="setPdfTab('Subject-wise PDFs')" data-pdf-tab="Subject-wise PDFs" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">
-                        Subject-wise PDFs
-                    </button>
-                    <button type="button" onclick="setPdfTab('Previous Year Papers')" data-pdf-tab="Previous Year Papers" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">
-                        Previous Year Papers
-                    </button>
-                    <button type="button" onclick="setPdfTab('Board Notes (10th & 12th)')" data-pdf-tab="Board Notes (10th & 12th)" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">
-                        Board Notes (10th &amp; 12th)
-                    </button>
-                    <button type="button" onclick="setPdfTab('Mega Combo Packs')" data-pdf-tab="Mega Combo Packs" class="pdf-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">
-                        Mega Combo Packs
-                    </button>
+                <!-- 6 Filter Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 mb-8" id="pdf-tabs">
+                    <button type="button" onclick="setPdfTab('All')" data-pdf-tab="All" class="pdf-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">All</button>
+                    <button type="button" onclick="setPdfTab('Handwritten Notes')" data-pdf-tab="Handwritten Notes" class="pdf-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">Handwritten Notes</button>
+                    <button type="button" onclick="setPdfTab('Subject-wise PDFs')" data-pdf-tab="Subject-wise PDFs" class="pdf-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">Subject-wise PDFs</button>
+                    <button type="button" onclick="setPdfTab('Previous Year Papers')" data-pdf-tab="Previous Year Papers" class="pdf-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">Previous Year Papers</button>
+                    <button type="button" onclick="setPdfTab('Board Notes')" data-pdf-tab="Board Notes" class="pdf-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">Board Notes</button>
+                    <button type="button" onclick="setPdfTab('Mega Combo Packs')" data-pdf-tab="Mega Combo Packs" class="pdf-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">Mega Combo Packs</button>
                 </div>
 
                 <!-- Dynamic PDF Cards Grid -->
                 <div id="pdf-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Populated on DOMContentLoaded -->
+                    <!-- Rendered via JS -->
                 </div>
             </div>
         </section>
 
-        <!-- CONTACT / WHATSAPP BANNER -->
-        <section id="contact-section" class="bg-gradient-to-r from-[#1e3a8a] via-indigo-900 to-blue-900 text-white py-12 sm:py-14">
+        <!-- CONTACT SECTION -->
+        <section id="contact-section" class="bg-gradient-to-r from-[#1e3a8a] via-indigo-900 to-blue-900 text-white py-12">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-black">Need PDF Notes or Exam Guidance?</h2>
-            
+                    <h2 class="text-2xl sm:text-3xl font-black">Need Help or PDF Notes?</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base mt-2 max-w-xl">
+                        Seedha <strong>Ansh Kumar</strong> se WhatsApp par sampark karein notes, previous year papers ya exam guidance ke liye.
+                    </p>
+                    <div class="mt-4 flex flex-wrap justify-center md:justify-start gap-2.5 text-xs sm:text-sm">
+                        <span class="inline-flex items-center gap-1.5 bg-white/15 px-3.5 py-1.5 rounded-full font-bold text-amber-300">+91 6306953213</span>
+                        <span class="inline-flex items-center gap-1.5 bg-white/15 px-3.5 py-1.5 rounded-full font-semibold text-indigo-100">UPI: anshk32689@okaxis</span>
+                    </div>
+                </div>
+                <a id="contact-wa-link" href="#" target="_blank" rel="noopener" class="px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm sm:text-base shadow-xl transition shrink-0">
+                    Chat on WhatsApp →
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== VIEW 2: CBT LIVE MOCK TEST ENGINE ==================== -->
+    <section id="view-test" class="hidden min-h-screen bg-slate-100 pb-16 fade-in">
+        <!-- Sticky CBT Header -->
+        <div class="sticky top-16 z-30 bg-white border-b border-slate-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="test-exam-badge" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[11px] font-bold uppercase">SSC</span>
+                        <h2 id="test-title" class="font-extrabold text-slate-900 text-sm sm:text-base truncate">SSC CGL — Mock Test 1</h2>
+                    </div>
+                    <div id="test-neg-info" class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">Negative Marking: -0.50 | +1 for Correct</div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-mono font-extrabold text-sm sm:text-base">
+                        <span id="test-timer">10:00</span>
+                    </div>
+                    <button type="button" onclick="openSubmitModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                        Submit Test
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Question Panel -->
+            <div class="lg:col-span-8 space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-slate-50 border-b border-slate-200 px-5 py-3 flex items-center justify-between">
+                        <div class="font-bold text-slate-800 text-sm">Question <span id="q-index-label">1</span> of <span id="q-total-label">10</span></div>
+                        <span id="q-subject-tag" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">GK / GS</span>
+                    </div>
+
+                    <div class="p-5 sm:p-6">
+                        <p id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6">Loading question...</p>
+                        <div id="q-options" class="space-y-3"></div>
+                    </div>
+
+                    <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="toggleMarkForReview()" id="btn-mark-review" class="px-3.5 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-800 text-xs sm:text-sm font-bold transition">
+                                Mark for Review
+                            </button>
+                            <button type="button" onclick="clearCurrentResponse()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                                Clear
+                            </button>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="prevQuestion()" id="btn-prev" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition">
+                                ← Prev
+                            </button>
+                            <button type="button" onclick="nextQuestion()" id="btn-next" class="px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold transition">
+                                Next →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="showView('home')" class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition">
+                    ← Exit test and 
