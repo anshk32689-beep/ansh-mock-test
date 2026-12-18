@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -259,4 +258,706 @@
                 </div>
 
                 <button type="button" onclick="showView('home')" class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition">
-                    ← Exit test and 
+                    ← Exit test and return to exams list
+                </button>
+            </div>
+
+            <!-- Question Palette -->
+            <div class="lg:col-span-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-36">
+                    <h3 class="font-extrabold text-slate-900 text-sm mb-3">Question Palette</h3>
+                    <div id="question-palette" class="grid grid-cols-5 gap-2.5 mb-5"></div>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 border-t border-slate-100 pt-4">
+                        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-emerald-500 inline-block"></span> Answered (<span id="legend-answered">0</span>)</div>
+                        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-slate-200 inline-block"></span> Unattempted (<span id="legend-unattempted">0</span>)</div>
+                        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-purple-500 inline-block"></span> Marked (<span id="legend-marked">0</span>)</div>
+                        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded ring-2 ring-indigo-600 bg-white inline-block"></span> Current</div>
+                    </div>
+                    <button type="button" onclick="openSubmitModal()" class="mt-5 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+                        Finish &amp; View Result
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 3: INSTANT SCORECARD & ANSWER KEY ==================== -->
+    <section id="view-result" class="hidden min-h-screen bg-slate-50 py-8 sm:py-12 fade-in">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+                <div class="bg-gradient-to-r from-[#1e3a8a] to-indigo-700 p-6 sm:p-8 text-white text-center">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">Instant Result Scorecard</span>
+                    <h2 id="res-test-name" class="text-2xl sm:text-3xl font-black">SSC CGL — Mock Test 1</h2>
+                    <div class="mt-4 flex items-baseline justify-center gap-2">
+                        <span id="res-score" class="text-4xl sm:text-5xl font-black text-amber-400">0.00</span>
+                        <span id="res-max-score" class="text-lg text-indigo-200 font-bold">/ 10</span>
+                    </div>
+                    <p id="res-neg-note" class="text-xs text-indigo-200 mt-1">Negative marking applied automatically</p>
+                </div>
+
+                <div class="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-slate-100">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+                        <div id="res-correct" class="text-2xl font-black text-emerald-700">0</div>
+                        <div class="text-xs font-bold text-emerald-800 mt-0.5">Correct</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center">
+                        <div id="res-wrong" class="text-2xl font-black text-rose-700">0</div>
+                        <div class="text-xs font-bold text-rose-800 mt-0.5">Wrong</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                        <div id="res-unattempted" class="text-2xl font-black text-slate-700">0</div>
+                        <div class="text-xs font-bold text-slate-600 mt-0.5">Unattempted</div>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-center">
+                        <div id="res-accuracy" class="text-2xl font-black text-indigo-700">0%</div>
+                        <div class="text-xs font-bold text-indigo-800 mt-0.5">Accuracy</div>
+                    </div>
+                </div>
+
+                <div class="p-5 flex flex-wrap justify-center gap-3 bg-slate-50">
+                    <button type="button" onclick="retakeCurrentTest()" class="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-indigo-800 text-white text-sm font-bold transition">
+                        ↻ Retake Test
+                    </button>
+                    <button type="button" onclick="showView('home')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-sm font-bold transition">
+                        ← All Exams
+                    </button>
+                    <a href="#notes-store" onclick="showView('home')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+                        Get PDF Notes
+                    </a>
+                </div>
+            </div>
+
+            <!-- Answer Key -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+                <h3 class="text-xl font-black text-slate-900 mb-5">Complete Answer Key &amp; Explanations</h3>
+                <div id="res-solutions-list" class="space-y-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL 1: MOCK TESTS 1-6 SELECTOR ==================== -->
+    <div id="exam-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col fade-in">
+            <div class="bg-gradient-to-r from-[#1e3a8a] to-indigo-700 p-5 sm:p-6 text-white flex items-start justify-between gap-4">
+                <div>
+                    <span id="modal-exam-cat" class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wide">SSC</span>
+                    <h3 id="modal-exam-title" class="text-xl sm:text-2xl font-black mt-1">SSC CGL (Tier-1)</h3>
+                    <p id="modal-exam-meta" class="text-xs sm:text-sm text-indigo-100 mt-1">6 Free Mock Tests • Negative Marking: -0.50</p>
+                </div>
+                <button type="button" onclick="closeExamModal()" class="p-2 rounded-full bg-white/15 hover:bg-white/25 transition shrink-0" aria-label="Close">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="modal-tests-list" class="p-5 sm:p-6 overflow-y-auto thin-scroll grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: SUBMIT CONFIRMATION ==================== -->
+    <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 text-center fade-in">
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto mb-3">📊</div>
+            <h3 class="text-xl font-black text-slate-900">Submit Mock Test?</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Apna final scorecard aur complete answer key dekhne ke liye submit karein.</p>
+            <div class="grid grid-cols-3 gap-2 my-5 text-xs">
+                <div class="bg-emerald-50 rounded-xl p-2.5">
+                    <div id="sub-answered" class="text-lg font-black text-emerald-700">0</div>
+                    <div class="text-emerald-800 font-semibold">Answered</div>
+                </div>
+                <div class="bg-slate-100 rounded-xl p-2.5">
+                    <div id="sub-unattempted" class="text-lg font-black text-slate-700">0</div>
+                    <div class="text-slate-600 font-semibold">Skipped</div>
+                </div>
+                <div class="bg-purple-50 rounded-xl p-2.5">
+                    <div id="sub-marked" class="text-lg font-black text-purple-700">0</div>
+                    <div class="text-purple-800 font-semibold">Marked</div>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button type="button" onclick="closeSubmitModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">Cancel</button>
+                <button type="button" onclick="finalizeTest()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">Yes, Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: DYNAMIC UPI QR PAYMENT MODAL ==================== -->
+    <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full max-h-[92vh] overflow-y-auto thin-scroll fade-in">
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-600 p-5 text-white flex items-start justify-between gap-3 sticky top-0 z-10">
+                <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Direct UPI Payment • Instant PDF</div>
+                    <h3 id="pay-item-title" class="text-base sm:text-lg font-black mt-0.5 leading-snug">PDF Note Title</h3>
+                </div>
+                <button type="button" onclick="closePaymentModal()" class="p-1.5 rounded-full bg-white/20 hover:bg-white/30 transition shrink-0" aria-label="Close">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                    <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Scan QR Code to Pay</div>
+                    <div id="pay-item-price" class="text-3xl font-black text-slate-900 mt-0.5">₹49</div>
+                    <div class="mt-3 flex justify-center">
+                        <div class="p-2.5 bg-white rounded-2xl border border-slate-200 shadow-sm inline-block">
+                            <img id="pay-qr-img" src="https://placehold.co/200x200/f1f5f9/1e3a8a?text=UPI+QR" alt="Ansh Kumar UPI QR Code" class="w-44 h-44 rounded-lg object-contain">
+                        </div>
+                    </div>
+                    <div class="mt-2.5 text-xs font-bold text-slate-700">Ansh Kumar — Bank of Baroda 1259</div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3.5 py-2.5">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold uppercase text-indigo-500 tracking-wider">UPI ID</div>
+                        <div class="font-mono font-bold text-xs sm:text-sm text-indigo-950 truncate">anshk32689@okaxis</div>
+                    </div>
+                    <button type="button" id="copy-upi-btn" onclick="copyUpiId()" class="px-3 py-1.5 rounded-lg bg-[#1e3a8a] hover:bg-indigo-800 text-white text-xs font-bold shrink-0 transition">
+                        Copy UPI ID
+                    </button>
+                </div>
+
+                <a id="pay-upi-link" href="#" class="block w-full text-center py-3 rounded-xl bg-[#1e3a8a] hover:bg-indigo-800 text-white font-extrabold text-sm shadow-md transition">
+                    Pay via UPI App
+                </a>
+
+                <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed text-center">
+                    Payment complete hone ke baad screenshot niche WhatsApp button par bhej dein. PDF aapko turant WhatsApp par mil jayegi.
+                </p>
+
+                <a id="pay-wa-link" href="#" target="_blank" rel="noopener" class="block w-full text-center py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+                    Send Payment Screenshot on WhatsApp (+91 6306953213)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a id="floating-wa-btn" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center text-2xl transition transform hover:scale-110">
+        💬
+    </a>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center gap-2.5 mb-3">
+                    <div class="w-9 h-9 rounded-lg bg-[#1e3a8a] text-white flex items-center justify-center font-black">AK</div>
+                    <span class="font-extrabold text-lg text-white">Ansh Kumar Mock Test Portal</span>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Free Mock Tests &amp; Revision Hub for every student. 12 major exams ke 72+ free mock tests bina kisi login ke.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-3">Popular Exams</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><button type="button" onclick="openExamModal('ssc-cgl')" class="hover:text-white transition">SSC CGL (Tier-1) — 6 Tests</button></li>
+                    <li><button type="button" onclick="openExamModal('up-police')" class="hover:text-white transition">UP Police Constable — 6 Tests</button></li>
+                    <li><button type="button" onclick="openExamModal('upsssc-pet')" class="hover:text-white transition">UPSSSC PET — 6 Tests</button></li>
+                    <li><button type="button" onclick="openExamModal('rrb-ntpc')" class="hover:text-white transition">Railway RRB NTPC — 6 Tests</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-3">Contact &amp; Payment</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li>Owner: <strong class="text-white">Ansh Kumar</strong></li>
+                    <li>WhatsApp: <a id="footer-wa-link" href="#" target="_blank" rel="noopener" class="text-emerald-400 hover:underline font-semibold">+91 6306953213</a></li>
+                    <li>UPI ID: <strong class="text-amber-300 font-mono">anshk32689@okaxis</strong></li>
+                    <li class="text-xs text-slate-500">Bank of Baroda (1259)</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 py-4 px-4 text-center text-xs text-slate-500">
+            © 2026 Ansh Kumar Mock Test Portal. All Mock Tests are 100% Free for practice and revision.
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // ---------- OWNER CONSTANTS ----------
+            var OWNER_NAME = 'Ansh Kumar';
+            var WA_NUMBER = '91' + '6306953213';
+            var UPI_ID = 'anshk32689@okaxis';
+            var TESTS_PER_EXAM = 6;
+
+            // Helper to build WhatsApp links cleanly
+            function buildWhatsAppUrl(message) {
+                return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
+            }
+
+            // ---------- 12 MAJOR EXAMS (6 FREE TESTS EACH = 72+ TESTS) ----------
+            var EXAMS = [
+                { id: 'ssc-cgl', name: 'SSC CGL (Tier-1)', category: 'SSC', icon: '🏛️', badgeColor: 'bg-blue-100 text-blue-800', negativeMarking: 0.50, durationMinutes: 10, subjects: 'Reasoning, GK/GS, Maths, English' },
+                { id: 'ssc-chsl', name: 'SSC CHSL', category: 'SSC', icon: '💻', badgeColor: 'bg-sky-100 text-sky-800', negativeMarking: 0.50, durationMinutes: 10, subjects: 'English, Reasoning, Maths, GK' },
+                { id: 'ssc-gd', name: 'SSC GD Constable', category: 'SSC', icon: '🛡️', badgeColor: 'bg-indigo-100 text-indigo-800', negativeMarking: 0.25, durationMinutes: 10, subjects: 'Reasoning, GK, Maths, Hindi/Eng' },
+                { id: 'ssc-mts', name: 'SSC MTS', category: 'SSC', icon: '📑', badgeColor: 'bg-cyan-100 text-cyan-800', negativeMarking: 0.25, durationMinutes: 10, subjects: 'Maths, Reasoning, GK, English' },
+                { id: 'up-police', name: 'UP Police Constable', category: 'UP Exams', icon: '👮', badgeColor: 'bg-amber-100 text-amber-800', negativeMarking: 0.50, durationMinutes: 10, subjects: 'GK, UP Special, Hindi, Maths, Reasoning' },
+                { id: 'up-si', name: 'UP SI', category: 'UP Exams', icon: '⭐', badgeColor: 'bg-orange-100 text-orange-800', negativeMarking: 0.50, durationMinutes: 10, subjects: 'Hindi, Moolvidhi/Polity, Maths, Reasoning' },
+                { id: 'upsssc-pet', name: 'UPSSSC PET', category: 'UP Exams', icon: '📊', badgeColor: 'bg-yellow-100 text-yellow-800', negativeMarking: 0.25, durationMinutes: 10, subjects: 'History, Geography, Economy, Hindi, DI' },
+                { id: 'rrb-ntpc', name: 'Railway RRB NTPC', category: 'Railway', icon: '🚆', badgeColor: 'bg-rose-100 text-rose-800', negativeMarking: 0.33, durationMinutes: 10, subjects: 'General Awareness, Maths, Reasoning' },
+                { id: 'rrb-group-d', name: 'Railway Group D', category: 'Railway', icon: '🔧', badgeColor: 'bg-red-100 text-red-800', negativeMarking: 0.33, durationMinutes: 10, subjects: 'General Science, Maths, Reasoning, GK' },
+                { id: 'agniveer-gd', name: 'Agniveer Army GD', category: 'Defence', icon: '🎖️', badgeColor: 'bg-lime-100 text-lime-800', negativeMarking: 0.25, durationMinutes: 10, subjects: 'GK, General Science, Maths, Reasoning' },
+                { id: 'class-10', name: 'Class 10 Board (UP/CBSE)', category: 'Board', icon: '📘', badgeColor: 'bg-teal-100 text-teal-800', negativeMarking: 0, durationMinutes: 10, subjects: 'Maths, Science, Hindi, English, SST' },
+                { id: 'class-12', name: 'Class 12 Board (UP/CBSE)', category: 'Board', icon: '🎓', badgeColor: 'bg-emerald-100 text-emerald-800', negativeMarking: 0, durationMinutes: 10, subjects: 'Physics, Chemistry, Maths, Hindi, English' }
+            ];
+
+            // ---------- 26 DIGITAL PDF PRODUCTS (₹29–₹199) ----------
+            var PDF_CATALOG = [
+                // Handwritten Notes (5)
+                { id: 1, title: 'Arithmetic & Advance Maths Formula Book', tab: 'Handwritten Notes', badge: 'Handwritten', badgeClass: 'bg-blue-100 text-blue-700', pages: '140 Pages', oldPrice: 149, price: 49, desc: 'Sabhi shortcuts, formulas aur exam-ready Maths tricks ek hi PDF mein.' },
+                { id: 2, title: 'Zero-Level Reasoning Handwritten Notes', tab: 'Handwritten Notes', badge: 'Handwritten', badgeClass: 'bg-indigo-100 text-indigo-700', pages: '115 Pages', oldPrice: 99, price: 39, desc: 'Coding-Decoding, Syllogism, Blood Relation aur Puzzle ki zero se tayari.' },
+                { id: 3, title: 'Lucent-Style GK/GS 5000+ One-Liner PDF', tab: 'Handwritten Notes', badge: 'Most Popular', badgeClass: 'bg-emerald-100 text-emerald-700', pages: '220 Pages', oldPrice: 199, price: 79, desc: 'History, Polity, Geography, Science aur Static GK ke top 5000+ one-liners.' },
+                { id: 4, title: 'Complete Hindi Vyakaran Master PDF', tab: 'Handwritten Notes', badge: 'Handwritten', badgeClass: 'bg-amber-100 text-amber-800', pages: '85 Pages', oldPrice: 79, price: 29, desc: 'UP Police, UP SI, SSC GD aur PET ke liye complete Hindi grammar notes.' },
+                { id: 5, title: 'UP Special GK & Current Affairs Notes', tab: 'Handwritten Notes', badge: 'UP Special', badgeClass: 'bg-orange-100 text-orange-800', pages: '95 Pages', oldPrice: 99, price: 39, desc: 'Uttar Pradesh ka itihas, bhugol, yojanayein aur latest current affairs.' },
+
+                // Subject-wise PDFs (6)
+                { id: 6, title: 'English Grammar & 500+ Vocab Booster', tab: 'Subject-wise PDFs', badge: 'Subject PDF', badgeClass: 'bg-sky-100 text-sky-700', pages: '110 Pages', oldPrice: 129, price: 49, desc: '100 Golden Rules of Grammar, Synonyms, Antonyms & Idioms.' },
+                { id: 7, title: 'Static GK & Constitution Articles PDF', tab: 'Subject-wise PDFs', badge: 'Subject PDF', badgeClass: 'bg-indigo-100 text-indigo-700', pages: '90 Pages', oldPrice: 99, price: 39, desc: 'Important Articles, Amendments, Dances, Parks aur Awards ki list.' },
+                { id: 8, title: 'General Science (Phy, Chem, Bio) Notes', tab: 'Subject-wise PDFs', badge: 'Science', badgeClass: 'bg-emerald-100 text-emerald-700', pages: '160 Pages', oldPrice: 149, price: 49, desc: 'Railway NTPC, Group D aur SSC ke liye complete Science theory + MCQs.' },
+                { id: 9, title: 'Modern History & Freedom Struggle PDF', tab: 'Subject-wise PDFs', badge: 'Subject PDF', badgeClass: 'bg-amber-100 text-amber-800', pages: '70 Pages', oldPrice: 79, price: 29, desc: '1857 ki kranti se 1947 tak ke sabhi movements aur mahatvapurna dates.' },
+                { id: 10, title: 'Computer Awareness 500+ MCQ PDF', tab: 'Subject-wise PDFs', badge: 'Subject PDF', badgeClass: 'bg-cyan-100 text-cyan-700', pages: '65 Pages', oldPrice: 79, price: 29, desc: 'MS Office, Networking, Shortcuts aur Computer fundamentals ke MCQs.' },
+                { id: 11, title: 'Indian & World Geography Map Notes', tab: 'Subject-wise PDFs', badge: 'Subject PDF', badgeClass: 'bg-teal-100 text-teal-700', pages: '105 Pages', oldPrice: 99, price: 39, desc: 'Nadiyan, parvat, darre, mitti aur jalvayu ke crisp notes.' },
+
+                // Previous Year Papers (6)
+                { id: 12, title: 'SSC CGL Tier-1 PYQ Solved Papers', tab: 'Previous Year Papers', badge: 'PYQ Bundle', badgeClass: 'bg-blue-100 text-blue-700', pages: '250 Pages', oldPrice: 149, price: 49, desc: 'SSC CGL Tier-1 ke official previous year shifts detailed solutions sahit.' },
+                { id: 13, title: 'SSC CHSL & GD PYQ Collection', tab: 'Previous Year Papers', badge: 'PYQ Bundle', badgeClass: 'bg-sky-100 text-sky-700', pages: '190 Pages', oldPrice: 99, price: 39, desc: 'SSC CHSL aur GD Constable ke pichhle saal ke solved papers.' },
+                { id: 14, title: 'UP Police & UP SI PYQ Bundle', tab: 'Previous Year Papers', badge: 'UP PYQs', badgeClass: 'bg-amber-100 text-amber-800', pages: '175 Pages', oldPrice: 99, price: 39, desc: 'UP Police Constable aur UP SI ke previous year papers solutions ke saath.' },
+                { id: 15, title: 'UPSSSC PET Complete Solved Papers', tab: 'Previous Year Papers', badge: 'PYQ Bundle', badgeClass: 'bg-indigo-100 text-indigo-700', pages: '120 Pages', oldPrice: 79, price: 29, desc: 'UPSSSC PET shifts, DI graphs aur Hindi passage solutions.' },
+                { id: 16, title: 'Railway NTPC & Group D PYQ PDF', tab: 'Previous Year Papers', badge: 'Railway PYQs', badgeClass: 'bg-rose-100 text-rose-700', pages: '280 Pages', oldPrice: 149, price: 49, desc: 'RRB NTPC aur Group D ke General Science, Maths & Reasoning papers.' },
+                { id: 17, title: 'Agniveer Army GD Previous Year Papers', tab: 'Previous Year Papers', badge: 'Defence PYQs', badgeClass: 'bg-lime-100 text-lime-800', pages: '95 Pages', oldPrice: 79, price: 29, desc: 'Army GD ke original model aur previous year question papers.' },
+
+                // Board Notes (6)
+                { id: 18, title: 'Class 10 Maths Important & Model Papers', tab: 'Board Notes', badge: 'Class 10th', badgeClass: 'bg-teal-100 text-teal-700', pages: '130 Pages', oldPrice: 99, price: 39, desc: 'UP & CBSE Board Class 10 Maths ke most repeated questions.' },
+                { id: 19, title: 'Class 10 Science Handwritten Notes PDF', tab: 'Board Notes', badge: 'Class 10th', badgeClass: 'bg-emerald-100 text-emerald-700', pages: '150 Pages', oldPrice: 99, price: 39, desc: 'Physics, Chemistry aur Biology ke diagrams aur chapter-wise notes.' },
+                { id: 20, title: 'Class 10 Hindi & English Model Pack', tab: 'Board Notes', badge: 'Class 10th', badgeClass: 'bg-cyan-100 text-cyan-700', pages: '85 Pages', oldPrice: 79, price: 29, desc: 'Essays, Applications, Unseen Passages aur Vyakaran questions.' },
+                { id: 21, title: 'Class 12 Physics Derivations & Notes', tab: 'Board Notes', badge: 'Class 12th', badgeClass: 'bg-purple-100 text-purple-700', pages: '165 Pages', oldPrice: 129, price: 49, desc: 'Important derivations, numericals aur SI units clean PDF mein.' },
+                { id: 22, title: 'Class 12 Chemistry Reactions & Notes', tab: 'Board Notes', badge: 'Class 12th', badgeClass: 'bg-pink-100 text-pink-700', pages: '145 Pages', oldPrice: 129, price: 49, desc: 'Organic named reactions, Inorganic trends aur formula sheets.' },
+                { id: 23, title: 'Class 12 Maths, Hindi & English Pack', tab: 'Board Notes', badge: 'Class 12th', badgeClass: 'bg-indigo-100 text-indigo-700', pages: '140 Pages', oldPrice: 129, price: 49, desc: 'Calculus shortcuts + Hindi/English most expected board questions.' },
+
+                // Mega Combo Packs (3)
+                { id: 24, title: 'All-in-One SSC Mega Combo (7 PDFs)', tab: 'Mega Combo Packs', badge: 'Best Seller', badgeClass: 'bg-rose-100 text-rose-700', pages: '900+ Pages', oldPrice: 399, price: 149, desc: 'Maths, Reasoning, English, GK/GS + SSC CGL, CHSL & GD PYQs.' },
+                { id: 25, title: 'UP Exams Maha Combo (UPP + SI + PET)', tab: 'Mega Combo Packs', badge: 'Value Combo', badgeClass: 'bg-amber-100 text-amber-800', pages: '650+ Pages', oldPrice: 299, price: 99, desc: 'UP Police, UP SI, UPSSSC PET Notes + Hindi + UP Special GK.' },
+                { id: 26, title: 'Complete Student Success Bundle (15+ PDFs)', tab: 'Mega Combo Packs', badge: 'Ultimate Saver', badgeClass: 'bg-emerald-100 text-emerald-700', pages: '1800+ Pages', oldPrice: 699, price: 199, desc: 'Handwritten Notes + Subject PDFs + All Sarkari Exam PYQs!' }
+            ];
+
+            // ---------- BILINGUAL QUESTION BANK ----------
+            var QUESTION_BANK = [
+                { subject: 'GK / Polity', q: 'Bharatiya Samvidhan (Indian Constitution) mein "Maulik Adhikar" (Fundamental Rights) kis bhaag mein hain?', options: ['Part II (Bhaag 2)', 'Part III (Bhaag 3)', 'Part IV (Bhaag 4)', 'Part V (Bhaag 5)'], ans: 1, exp: 'Fundamental Rights Part III (Articles 12 se 35) mein varnit hain.' },
+                { subject: 'Maths', q: 'Agar 15% of x = 60 hai, to x ka maan (value) kya hoga?', options: ['300', '350', '400', '450'], ans: 2, exp: '0.15 × x = 60 ⇒ x = 60 / 0.15 = 400.' },
+                { subject: 'Reasoning', q: 'Series ko poora karein: 2, 6, 12, 20, 30, ?', options: ['38', '40', '42', '44'], ans: 2, exp: 'Differences +4, +6, +8, +10, +12 hain. Isliye 30 + 12 = 42.' },
+                { subject: 'General Science', q: 'Human body mein "Powerhouse of the Cell" kise kaha jata hai?', options: ['Ribosome', 'Nucleus', 'Mitochondria', 'Golgi Body'], ans: 2, exp: 'Mitochondria ATP ke roop mein energy banata hai.' },
+                { subject: 'UP GK / History', q: 'Uttar Pradesh ki rajdhani Lucknow kis nadi ke kinare sthit hai?', options: ['Ganga', 'Yamuna', 'Gomti', 'Saryu'], ans: 2, exp: 'Lucknow Gomti nadi ke kinare basa hua hai.' },
+                { subject: 'Hindi', q: '"Aankh ka tara hona" muhavare ka sahi arth kya hai?', options: ['Bahut gussa hona', 'Bahut pyara hona', 'Dhokha dena', 'Nazar kamzor hona'], ans: 1, exp: '"Aankh ka tara hona" ka matlab bahut adhik pyara hona hota hai.' },
+                { subject: 'English', q: 'Choose the correct synonym of "ABUNDANT":', options: ['Scarce', 'Plentiful', 'Empty', 'Small'], ans: 1, exp: 'Abundant aur Plentiful dono ka arth "prachur matra mein" hota hai.' },
+                { subject: 'Maths', q: 'Ek train 72 km/h ki speed se chal rahi hai. Uski speed m/s mein kya hogi?', options: ['15 m/s', '18 m/s', '20 m/s', '25 m/s'], ans: 2, exp: '72 × (5/18) = 20 m/s.' },
+                { subject: 'GK / Geography', q: 'Bharat ka sabse lamba rashtriya rajmarg (National Highway) kaun sa hai?', options: ['NH 19', 'NH 44', 'NH 27', 'NH 48'], ans: 1, exp: 'NH 44 Srinagar se Kanyakumari tak jata hai.' },
+                { subject: 'Science', q: 'Shuddh jal (Pure Water) ka pH maan kitna hota hai?', options: ['5', '6', '7', '8'], ans: 2, exp: 'Pure water neutral hota hai aur uska pH value 7 hota hai.' },
+                { subject: 'Reasoning', q: 'Agar CAT = 24 aur DOG = 26 hai, to BAT = ?', options: ['21', '22', '23', '24'], ans: 2, exp: 'B(2) + A(1) + T(20) = 23.' },
+                { subject: 'GK / History', q: '1857 ke vidroh ki shuruat kis shahar se hui thi?', options: ['Kanpur', 'Meerut', 'Jhansi', 'Delhi'], ans: 1, exp: '10 May 1857 ko Meerut se vidroh ki shuruat hui thi.' },
+                { subject: 'Maths', q: '₹1000 par 10% salana dar se 2 saal ka Sadharan Byaj (SI) kya hoga?', options: ['₹100', '₹150', '₹200', '₹210'], ans: 2, exp: 'SI = (1000 × 10 × 2) / 100 = ₹200.' },
+                { subject: 'Hindi', q: '"Pankaj" shabd kis shabd ka paryayvachi hai?', options: ['Surya', 'Kamal', 'Chandrama', 'Badal'], ans: 1, exp: 'Pankaj, Jalaj aur Saroj Kamal ke paryayvachi hain.' },
+                { subject: 'Science', q: 'Electric Current (Vidyut Dhara) ki SI unit kya hai?', options: ['Volt', 'Ohm', 'Ampere', 'Watt'], ans: 2, exp: 'Electric current ko Ampere (A) mein maapa jata hai.' },
+                { subject: 'English', q: 'Choose the antonym of "ANCIENT":', options: ['Old', 'Modern', 'Historic', 'Past'], ans: 1, exp: 'Ancient (pracheen) ka vilom Modern (aadhunik) hota hai.' },
+                { subject: 'Polity', q: 'Bharat ke Rashtrapati banne ke liye nyuntam aayu kitni hai?', options: ['25 years', '30 years', '35 years', '40 years'], ans: 2, exp: 'Rashtrapati pad ke liye nyuntam aayu 35 varsh honi chahiye.' },
+                { subject: 'Maths', q: 'Kisi sankhya ke 25% aur 15% ka antar 40 hai. Woh sankhya kya hai?', options: ['300', '400', '500', '600'], ans: 1, exp: '10% = 40 ⇒ 100% = 400.' },
+                { subject: 'GK / Current', q: 'ISRO ka mukhyalaya (Headquarters) kahan sthit hai?', options: ['Mumbai', 'New Delhi', 'Bengaluru', 'Hyderabad'], ans: 2, exp: 'ISRO ka headquarters Bengaluru mein hai.' },
+                { subject: 'Reasoning', q: 'Odd one out chunein: Apple, Mango, Potato, Banana', options: ['Apple', 'Mango', 'Potato', 'Banana'], ans: 2, exp: 'Potato ek sabzi hai, baaki sabhi phal hain.' }
+            ];
+
+            // ---------- STATE ----------
+            var selectedCategory = 'All';
+            var selectedPdfTab = 'All';
+            var searchQuery = '';
+            var currentExam = null;
+            var currentTestNum = 1;
+            var testQuestions = [];
+            var userAnswers = {};
+            var markedReview = {};
+            var currentQIndex = 0;
+            var timerInterval = null;
+            var timeLeftSeconds = 600;
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            // ---------- NAVIGATION & VIEWS ----------
+            window.showView = function (view) {
+                document.getElementById('view-home').classList.toggle('hidden', view !== 'home');
+                document.getElementById('view-test').classList.toggle('hidden', view !== 'test');
+                document.getElementById('view-result').classList.toggle('hidden', view !== 'result');
+                if (view === 'home' && timerInterval) clearInterval(timerInterval);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            window.toggleMobileMenu = function () {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            };
+
+            // ---------- EXAMS SEARCH & FILTER ----------
+            window.handleSearch = function (val) {
+                searchQuery = String(val || '').trim().toLowerCase();
+                renderExams();
+            };
+
+            window.setCategory = function (cat) {
+                selectedCategory = cat;
+                var pills = document.querySelectorAll('.cat-pill');
+                pills.forEach(function (btn) {
+                    if (btn.getAttribute('data-cat') === cat) {
+                        btn.className = 'cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-amber-400 text-slate-900 shadow transition';
+                    } else {
+                        btn.className = 'cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition';
+                    }
+                });
+                renderExams();
+            };
+
+            window.resetExamFilters = function () {
+                searchQuery = '';
+                var input = document.getElementById('exam-search-input');
+                if (input) input.value = '';
+                window.setCategory('All');
+            };
+
+            function renderExams() {
+                var grid = document.getElementById('exams-grid');
+                var empty = document.getElementById('no-exams-found');
+                var countLabel = document.getElementById('exam-count-label');
+                if (!grid) return;
+
+                var filtered = EXAMS.filter(function (exam) {
+                    var okCat = selectedCategory === 'All' || exam.category === selectedCategory;
+                    var okSearch = !searchQuery ||
+                        exam.name.toLowerCase().indexOf(searchQuery) !== -1 ||
+                        exam.category.toLowerCase().indexOf(searchQuery) !== -1 ||
+                        exam.subjects.toLowerCase().indexOf(searchQuery) !== -1;
+                    return okCat && okSearch;
+                });
+
+                if (countLabel) countLabel.textContent = filtered.length;
+                if (filtered.length === 0) {
+                    grid.innerHTML = '';
+                    empty.classList.remove('hidden');
+                    return;
+                }
+                empty.classList.add('hidden');
+
+                grid.innerHTML = filtered.map(function (exam) {
+                    var negText = exam.negativeMarking === 0 ? 'None (0)' : '-' + exam.negativeMarking;
+                    return (
+                        '<button type="button" onclick="openExamModal(\'' + exam.id + '\')" class="text-left bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-lg hover:border-indigo-300 transition group flex flex-col justify-between">' +
+                            '<div>' +
+                                '<div class="flex items-start justify-between gap-2 mb-3.5">' +
+                                    '<div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-2xl group-hover:scale-105 transition">' + exam.icon + '</div>' +
+                                    '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ' + exam.badgeColor + '">' + TESTS_PER_EXAM + ' Free Tests</span>' +
+                                '</div>' +
+                                '<h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#1e3a8a] transition">' + escapeHtml(exam.name) + '</h3>' +
+                                '<p class="text-xs text-slate-500 mt-1">' + escapeHtml(exam.subjects) + '</p>' +
+                            '</div>' +
+                            '<div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">' +
+                                '<span class="text-slate-500">Neg: ' + negText + '</span>' +
+                                '<span class="text-[#1e3a8a] group-hover:translate-x-0.5 transition">Open Tests →</span>' +
+                            '</div>' +
+                        '</button>'
+                    );
+                }).join('');
+            }
+
+            // ---------- EXAM TESTS MODAL (1 TO 6) ----------
+            window.openExamModal = function (examId) {
+                var exam = EXAMS.find(function (e) { return e.id === examId; });
+                if (!exam) return;
+                currentExam = exam;
+                var negLabel = exam.negativeMarking === 0 ? 'None (0)' : '-' + exam.negativeMarking;
+                document.getElementById('modal-exam-cat').textContent = exam.category;
+                document.getElementById('modal-exam-title').textContent = exam.name;
+                document.getElementById('modal-exam-meta').textContent = '6 Free Mock Tests • Negative Marking: ' + negLabel + ' • 10 Mins Each';
+
+                var list = document.getElementById('modal-tests-list');
+                list.innerHTML = [1, 2, 3, 4, 5, 6].map(function (num) {
+                    return (
+                        '<div class="p-4 rounded-2xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition flex flex-col justify-between gap-3">' +
+                            '<div>' +
+                                '<div class="font-extrabold text-slate-900 text-sm">Mock Test ' + num + '</div>' +
+                                '<div class="text-xs text-slate-500 mt-0.5">10 Questions • ' + exam.durationMinutes + ' Mins • Neg: ' + negLabel + '</div>' +
+                            '</div>' +
+                            '<button type="button" onclick="startMockTest(\'' + exam.id + '\', ' + num + ')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">Start Mock Test ' + num + ' →</button>' +
+                        '</div>'
+                    );
+                }).join('');
+                document.getElementById('exam-modal').classList.remove('hidden');
+            };
+
+            window.closeExamModal = function () {
+                document.getElementById('exam-modal').classList.add('hidden');
+            };
+
+            // ---------- CBT LIVE MOCK TEST ENGINE ----------
+            window.startMockTest = function (examId, testNum) {
+                window.closeExamModal();
+                var exam = EXAMS.find(function (e) { return e.id === examId; });
+                if (!exam) return;
+                currentExam = exam;
+                currentTestNum = testNum;
+
+                var offset = (testNum * 3) % QUESTION_BANK.length;
+                testQuestions = [];
+                for (var i = 0; i < 10; i++) {
+                    testQuestions.push(QUESTION_BANK[(offset + i * 2) % QUESTION_BANK.length]);
+                }
+
+                userAnswers = {};
+                markedReview = {};
+                currentQIndex = 0;
+                timeLeftSeconds = exam.durationMinutes * 60;
+
+                var negLabel = exam.negativeMarking === 0 ? 'None (0)' : '-' + exam.negativeMarking;
+                document.getElementById('test-exam-badge').textContent = exam.category;
+                document.getElementById('test-title').textContent = exam.name + ' — Mock Test ' + testNum;
+                document.getElementById('test-neg-info').textContent = 'Negative Marking: ' + negLabel + ' | +1 for Correct';
+                document.getElementById('q-total-label').textContent = testQuestions.length;
+
+                window.showView('test');
+                renderQuestion();
+                renderPalette();
+                startTimer();
+            };
+
+            function startTimer() {
+                if (timerInterval) clearInterval(timerInterval);
+                updateTimerUI();
+                timerInterval = setInterval(function () {
+                    timeLeftSeconds--;
+                    if (timeLeftSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        window.finalizeTest();
+                        return;
+                    }
+                    updateTimerUI();
+                }, 1000);
+            }
+
+            function updateTimerUI() {
+                var m = String(Math.floor(timeLeftSeconds / 60)).padStart(2, '0');
+                var s = String(timeLeftSeconds % 60).padStart(2, '0');
+                document.getElementById('test-timer').textContent = m + ':' + s;
+            }
+
+            function renderQuestion() {
+                var item = testQuestions[currentQIndex];
+                if (!item) return;
+                document.getElementById('q-index-label').textContent = currentQIndex + 1;
+                document.getElementById('q-subject-tag').textContent = item.subject;
+                document.getElementById('q-text').textContent = item.q;
+
+                var selected = userAnswers[currentQIndex];
+                document.getElementById('q-options').innerHTML = item.options.map(function (opt, idx) {
+                    var isSel = selected === idx;
+                    var btnCls = isSel ? 'border-[#1e3a8a] bg-indigo-50 text-indigo-950 font-bold' : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50 text-slate-800';
+                    var badgeCls = isSel ? 'bg-[#1e3a8a] text-white' : 'bg-slate-100 text-slate-600';
+                    return (
+                        '<button type="button" onclick="selectOption(' + idx + ')" class="w-full text-left px-4 py-3.5 rounded-xl border-2 text-sm sm:text-base font-medium transition flex items-center gap-3 ' + btnCls + '">' +
+                            '<span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ' + badgeCls + '">' + String.fromCharCode(65 + idx) + '</span>' +
+                            '<span>' + escapeHtml(opt) + '</span>' +
+                        '</button>'
+                    );
+                }).join('');
+
+                var prevBtn = document.getElementById('btn-prev');
+                prevBtn.disabled = currentQIndex === 0;
+                prevBtn.classList.toggle('opacity-50', currentQIndex === 0);
+                document.getElementById('btn-next').textContent = currentQIndex === testQuestions.length - 1 ? 'Review / Submit' : 'Next →';
+                document.getElementById('btn-mark-review').textContent = markedReview[currentQIndex] ? 'Unmark Review' : 'Mark for Review';
+            }
+
+            window.selectOption = function (idx) { userAnswers[currentQIndex] = idx; renderQuestion(); renderPalette(); };
+            window.clearCurrentResponse = function () { delete userAnswers[currentQIndex]; renderQuestion(); renderPalette(); };
+            window.toggleMarkForReview = function () { markedReview[currentQIndex] = !markedReview[currentQIndex]; renderQuestion(); renderPalette(); };
+            window.prevQuestion = function () { if (currentQIndex > 0) { currentQIndex--; renderQuestion(); renderPalette(); } };
+            window.nextQuestion = function () { if (currentQIndex < testQuestions.length - 1) { currentQIndex++; renderQuestion(); renderPalette(); } else { window.openSubmitModal(); } };
+            window.jumpToQuestion = function (idx) { currentQIndex = idx; renderQuestion(); renderPalette(); };
+
+            function renderPalette() {
+                var answered = 0, marked = 0, unattempted = 0;
+                document.getElementById('question-palette').innerHTML = testQuestions.map(function (_, idx) {
+                    var isAns = userAnswers[idx] !== undefined;
+                    var isMark = !!markedReview[idx];
+                    var isCur = idx === currentQIndex;
+                    if (isMark) marked++;
+                    if (isAns) answered++; else unattempted++;
+
+                    var cls = 'bg-slate-200 text-slate-700 hover:bg-slate-300';
+                    if (isMark) cls = 'bg-purple-500 text-white hover:bg-purple-600';
+                    else if (isAns) cls = 'bg-emerald-500 text-white hover:bg-emerald-600';
+                    if (isCur) cls += ' ring-2 ring-offset-2 ring-indigo-600';
+
+                    return '<button type="button" onclick="jumpToQuestion(' + idx + ')" class="h-10 rounded-xl font-bold text-xs transition ' + cls + '">' + (idx + 1) + '</button>';
+                }).join('');
+                document.getElementById('legend-answered').textContent = answered;
+                document.getElementById('legend-unattempted').textContent = unattempted;
+                document.getElementById('legend-marked').textContent = marked;
+            }
+
+            window.openSubmitModal = function () {
+                var answered = Object.keys(userAnswers).length;
+                var marked = Object.keys(markedReview).filter(function (k) { return markedReview[k]; }).length;
+                document.getElementById('sub-answered').textContent = answered;
+                document.getElementById('sub-unattempted').textContent = testQuestions.length - answered;
+                document.getElementById('sub-marked').textContent = marked;
+                document.getElementById('submit-modal').classList.remove('hidden');
+            };
+
+            window.closeSubmitModal = function () { document.getElementById('submit-modal').classList.add('hidden'); };
+
+            window.finalizeTest = function () {
+                if (timerInterval) clearInterval(timerInterval);
+                window.closeSubmitModal();
+                var correct = 0, wrong = 0, unattempted = 0, neg = currentExam.negativeMarking;
+
+                var solutionsHtml = testQuestions.map(function (item, idx) {
+                    var ua = userAnswers[idx];
+                    var badge = '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-bold">Unattempted</span>';
+                    if (ua === undefined) { unattempted++; }
+                    else if (ua === item.ans) { correct++; badge = '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[11px] font-bold">Correct (+1)</span>'; }
+                    else { wrong++; badge = '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[11px] font-bold">Wrong (-' + neg + ')</span>'; }
+
+                    var yourText = ua === undefined ? 'Not Attempted' : item.options[ua];
+                    var yourCls = ua === item.ans ? 'text-emerald-700' : 'text-rose-600';
+                    return (
+                        '<div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60">' +
+                            '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
+                                '<span class="text-xs font-extrabold text-[#1e3a8a]">Q' + (idx + 1) + ' • ' + escapeHtml(item.subject) + '</span>' + badge +
+                            '</div>' +
+                            '<p class="font-bold text-slate-900 text-sm sm:text-base mb-2">' + escapeHtml(item.q) + '</p>' +
+                            '<div class="text-xs sm:text-sm space-y-1">' +
+                                '<div><span class="font-semibold text-slate-500">Your Answer:</span> <strong class="' + yourCls + '">' + escapeHtml(yourText) + '</strong></div>' +
+                                '<div><span class="font-semibold text-slate-500">Correct Answer:</span> <strong class="text-emerald-700">' + escapeHtml(item.options[item.ans]) + '</strong></div>' +
+                                '<div class="mt-1.5 pt-1.5 border-t border-slate-200/80 text-slate-600"><strong>Explanation:</strong> ' + escapeHtml(item.exp) + '</div>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+
+                var score = Math.max(0, correct - wrong * neg).toFixed(2);
+                var attempted = correct + wrong;
+                var accuracy = attempted === 0 ? 0 : Math.round((correct / attempted) * 100);
+
+                document.getElementById('res-test-name').textContent = currentExam.name + ' — Mock Test ' + currentTestNum;
+                document.getElementById('res-score').textContent = score;
+                document.getElementById('res-max-score').textContent = '/ ' + testQuestions.length;
+                document.getElementById('res-neg-note').textContent = neg === 0 ? 'No negative marking for this exam' : 'Negative marking applied: -' + neg + ' per wrong answer';
+                document.getElementById('res-correct').textContent = correct;
+                document.getElementById('res-wrong').textContent = wrong;
+                document.getElementById('res-unattempted').textContent = unattempted;
+                document.getElementById('res-accuracy').textContent = accuracy + '%';
+                document.getElementById('res-solutions-list').innerHTML = solutionsHtml;
+
+                window.showView('result');
+            };
+
+            window.retakeCurrentTest = function () { if (currentExam) window.startMockTest(currentExam.id, currentTestNum); };
+
+            // ---------- DIGITAL PDF STORE ----------
+            window.setPdfTab = function (tab) {
+                selectedPdfTab = tab;
+                document.querySelectorAll('.pdf-tab').forEach(function (btn) {
+                    if (btn.getAttribute('data-pdf-tab') === tab) {
+                        btn.className = 'pdf-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition';
+                    } else {
+                        btn.className = 'pdf-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition';
+                    }
+                });
+                renderPdfStore();
+            };
+
+            function renderPdfStore() {
+                var grid = document.getElementById('pdf-grid');
+                if (!grid) return;
+                var items = selectedPdfTab === 'All' ? PDF_CATALOG : PDF_CATALOG.filter(function (p) { return p.tab === selectedPdfTab; });
+
+                grid.innerHTML = items.map(function (p) {
+                    var borderCls = p.tab === 'Mega Combo Packs' ? 'border-rose-300 ring-1 ring-rose-100' : 'border-slate-200';
+                    return (
+                        '<div class="bg-white rounded-2xl border ' + borderCls + ' p-5 shadow-sm hover:shadow-lg transition flex flex-col justify-between">' +
+                            '<div>' +
+                                '<div class="flex items-start justify-between gap-2 mb-3">' +
+                                    '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ' + p.badgeClass + '">' + escapeHtml(p.badge) + '</span>' +
+                                    '<div class="text-right">' +
+                                        '<span class="text-xs text-slate-400 line-through mr-1">₹' + p.oldPrice + '</span>' +
+                                        '<span class="text-2xl font-black text-emerald-600">₹' + p.price + '</span>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<h3 class="font-extrabold text-slate-900 text-base sm:text-lg">' + escapeHtml(p.title) + '</h3>' +
+                                '<p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">' + escapeHtml(p.desc) + '</p>' +
+                                '<div class="mt-3 flex items-center gap-3 text-xs font-semibold text-slate-600">' +
+                                    '<span>📄 ' + escapeHtml(p.pages) + '</span>' +
+                                    '<span>• Instant WhatsApp PDF</span>' +
+                                '</div>' +
+                            '</div>' +
+                            '<button type="button" onclick="openPaymentModalById(' + p.id + ')" class="mt-5 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow transition">Buy PDF (₹' + p.price + ')</button>' +
+                        '</div>'
+                    );
+                }).join('');
+            }
+
+            // ---------- DYNAMIC UPI QR PAYMENT MODAL ----------
+            window.openPaymentModalById = function (id) {
+                var item = PDF_CATALOG.find(function (p) { return p.id === id; });
+                if (!item) return;
+
+                document.getElementById('pay-item-title').textContent = item.title;
+                document.getElementById('pay-item-price').textContent = '₹' + item.price;
+
+                var upiUri = 'upi://pay?pa=' + UPI_ID + '&pn=' + encodeURIComponent(OWNER_NAME) + '&am=' + item.price + '&cu=INR';
+                document.getElementById('pay-upi-link').href = upiUri;
+
+                var qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(upiUri);
+                document.getElementById('pay-qr-img').src = qrUrl;
+
+                var msg = 'Hello Ansh Sir, maine "' + item.title + '" ke liye ₹' + item.price + ' pay kar diye hain (UPI: ' + UPI_ID + '). Yeh raha payment screenshot, please PDF bhej dijiye.';
+                document.getElementById('pay-wa-link').href = buildWhatsAppUrl(msg);
+
+                document.getElementById('payment-modal').classList.remove('hidden');
+            };
+
+            window.closePaymentModal = function () { document.getElementById('payment-modal').classList.add('hidden'); };
+
+            window.copyUpiId = function () {
+                var btn = document.getElementById('copy-upi-btn');
+                var temp = document.createElement('input');
+                temp.value = UPI_ID;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+
+                btn.textContent = 'Copied!';
+                btn.classList.remove('bg-[#1e3a8a]', 'hover:bg-indigo-800');
+                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+                setTimeout(function () {
+                    btn.textContent = 'Copy UPI ID';
+                    btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                    btn.classList.add('bg-[#1e3a8a]', 'hover:bg-indigo-800');
+                }, 2000);
+            };
+
+            // ---------- INITIALIZE ON DOM READY ----------
+            document.addEventListener('DOMContentLoaded', function () {
+                var defaultMsg = 'Hello Ansh Sir, mujhe Mock Test ya PDF Notes ke baare mein jaankari chahiye.';
+                var waHref = buildWhatsAppUrl(defaultMsg);
+                ['header-wa-link', 'mobile-wa-link', 'contact-wa-link', 'floating-wa-btn', 'footer-wa-link'].forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.href = waHref;
+                });
+                renderExams();
+                renderPdfStore();
+            });
+        })();
+    </script>
+</body>
+</html>
